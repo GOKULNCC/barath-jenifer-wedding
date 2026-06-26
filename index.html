@@ -220,9 +220,84 @@ footer .credit{margin-top:2rem;font-size:.7rem;color:#8b8270}
 footer{overflow:hidden}
 .footer-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.26;z-index:0}
 footer>*{position:relative;z-index:2}
+
+/* ---- header & footer Instagram + background music ---- */
+.nav-links .ig-link{display:inline-flex;align-items:center;justify-content:center;color:var(--ink-soft);transition:color .25s,transform .25s}
+.nav-links .ig-link:hover{color:var(--gold-deep);transform:translateY(-1px)}
+.nav-links .ig-link svg{width:21px;height:21px}
+.foot-actions{display:flex;gap:.8rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:.4rem}
+footer .ig{display:inline-flex;gap:.55rem;align-items:center;color:#E7E0D4;text-decoration:none;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border:1px solid rgba(231,224,212,.32);padding:.8rem 1.5rem;border-radius:999px;transition:transform .25s,border-color .25s,color .25s}
+footer .ig:hover{border-color:var(--gold);color:#fff;transform:translateY(-2px)}
+footer .ig svg{width:18px;height:18px}
+footer .studio{margin-top:1.5rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#C9BFAE}
+footer .studio a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(176,141,87,.45);padding-bottom:1px}
+footer .studio a:hover{color:#fff}
+.music-toggle{position:fixed;left:clamp(14px,3vw,22px);bottom:clamp(14px,3vw,22px);z-index:1002;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(251,248,241,.85);backdrop-filter:blur(10px);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -16px rgba(43,39,34,.55);transition:transform .25s,border-color .25s,box-shadow .25s}
+.music-toggle:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 18px 34px -18px rgba(43,39,34,.6)}
+.music-toggle .eq{display:flex;align-items:flex-end;gap:2.5px;height:16px}
+.music-toggle .eq i{width:3px;height:6px;background:var(--gold-deep);border-radius:2px;display:block;transition:height .2s,opacity .2s}
+.music-toggle:not(.playing) .eq i{height:5px;opacity:.4}
+.music-toggle.playing .eq i{animation:eqbar 1s ease-in-out infinite}
+.music-toggle.playing .eq i:nth-child(2){animation-delay:.18s}
+.music-toggle.playing .eq i:nth-child(3){animation-delay:.36s}
+.music-toggle.playing .eq i:nth-child(4){animation-delay:.12s}
+@keyframes eqbar{0%,100%{height:5px}50%{height:16px}}
+.music-hint{position:fixed;left:calc(clamp(14px,3vw,22px) + 60px);bottom:calc(clamp(14px,3vw,22px) + 13px);z-index:1002;background:rgba(43,39,34,.92);color:#F5EAD2;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem .85rem;border-radius:999px;white-space:nowrap;box-shadow:0 12px 26px -14px rgba(0,0,0,.6);opacity:0;transform:translateX(-8px);transition:opacity .45s,transform .45s;pointer-events:none}
+.music-hint.show{opacity:1;transform:none;animation:hintpulse 2.4s ease-in-out infinite}
+@keyframes hintpulse{0%,100%{box-shadow:0 12px 26px -14px rgba(0,0,0,.6)}50%{box-shadow:0 14px 32px -10px rgba(176,141,87,.7)}}
+
+/* intro overlay — tap to open invitation (the tap also unlocks audible music) */
+.intro{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:#F5F0E6;overflow:hidden;padding:2rem 1.25rem;-webkit-tap-highlight-color:transparent;outline:none}
+.intro::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(120% 95% at 50% 16%,#FBF8F1,#F5F0E6 52%,#ECE3D2)}
+.intro-veil{position:absolute;inset:0;z-index:1;opacity:.55;background:radial-gradient(46% 38% at 16% 12%,rgba(176,141,87,.12),transparent 70%),radial-gradient(46% 40% at 84% 88%,rgba(140,154,130,.14),transparent 70%)}
+.intro-inner{position:relative;z-index:2;max-width:680px;animation:introRise 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes introRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.intro-arch{width:clamp(62px,12vw,104px);margin:0 auto 1.1rem;display:block}
+.intro-arch path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round}
+.intro-script{font-size:clamp(1.5rem,5vw,2.3rem);margin-bottom:.45rem}
+.intro-names{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.03;color:var(--ink)}
+.intro-names .amp{display:block;font-style:italic;color:var(--gold-deep);font-size:.4em;margin:.04rem 0}
+.intro-date{margin-top:.9rem;font-family:var(--serif);font-size:clamp(1rem,3.4vw,1.35rem);color:var(--ink-soft);letter-spacing:.05em}
+.intro-cta{margin-top:2.3rem;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.intro-pulse{position:relative;width:58px;height:58px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold-deep)}
+.intro-pulse::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--gold);animation:introPing 2.2s ease-out infinite}
+.intro-pulse svg{width:23px;height:23px}
+@keyframes introPing{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.95);opacity:0}}
+.intro-tap{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+.intro-music{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);opacity:.85}
+.intro.hide{opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+body.intro-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.intro-inner,.intro-pulse::before{animation:none}}
 </style>
 </head>
 <body>
+
+<!-- INTRO OVERLAY — tap to open the invitation; the tap also starts the music with sound -->
+<div id="intro" class="intro" role="button" tabindex="0" aria-label="Tap to open the invitation">
+  <div class="intro-veil"></div>
+  <div class="intro-inner">
+    <svg class="intro-arch" viewBox="0 0 120 90" aria-hidden="true">
+      <path d="M15 88 C 15 30, 60 8, 60 8 C 60 8, 105 30, 105 88"/>
+      <path d="M60 8 L60 26"/><path d="M50 16 L70 16"/>
+    </svg>
+    <div class="intro-script script" data-en="You&rsquo;re invited" data-ta="அழைப்பிதழ்">You&rsquo;re invited</div>
+    <div class="intro-names">
+      <span data-en="Barath" data-ta="பாரத்">Barath</span>
+      <span class="amp">&amp;</span>
+      <span data-en="Jenifer Reshma" data-ta="ஜெனிபர் ரேஷ்மா">Jenifer Reshma</span>
+    </div>
+    <div class="rule"></div>
+    <div class="intro-date" data-en="Thursday &middot; 2 July 2026" data-ta="வியாழன் &middot; 2 ஜூலை 2026">Thursday &middot; 2 July 2026</div>
+    <div class="intro-cta">
+      <span class="intro-pulse" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>
+      </span>
+      <span class="intro-tap" data-en="Tap to open invitation" data-ta="அழைப்பிதழைத் திறக்க தட்டவும்">Tap to open invitation</span>
+      <span class="intro-music" data-en="♪ Opens with music" data-ta="♪ இசையுடன் திறக்கும்">♪ Opens with music</span>
+    </div>
+  </div>
+</div>
+
 <div class="progress" id="progress"></div>
 
 <nav id="nav">
@@ -234,6 +309,9 @@ footer>*{position:relative;z-index:2}
     <a href="#gallery" data-en="Gallery" data-ta="படங்கள்">Gallery</a>
     <a href="#venue" data-en="Venue" data-ta="இடம்">Venue</a>
     <a href="#faq" data-en="FAQ" data-ta="கேள்விகள்">FAQ</a>
+    <a href="https://www.instagram.com/lumos__capture/" target="_blank" rel="noopener" class="ig-link" aria-label="Instagram — Lumos Capture" title="Instagram — Lumos Capture">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+    </a>
     <div class="lang">
       <button id="enBtn" class="active" onclick="setLang('en')">EN</button>
       <button id="taBtn" onclick="setLang('ta')">த</button>
@@ -391,11 +469,25 @@ footer>*{position:relative;z-index:2}
   <div class="names"><span data-en="Barath" data-ta="பாரத்">Barath</span> <span class="amp">&amp;</span> <span data-en="Jenifer Reshma" data-ta="ஜெனிபர் ரேஷ்மா">Jenifer Reshma</span></div>
   <div class="fdate" data-en="Thursday &middot; 2 July 2026 &middot; Palliyadi" data-ta="வியாழன் &middot; 2 ஜூலை 2026 &middot; பள்ளியாடி">Thursday &middot; 2 July 2026 &middot; Palliyadi</div>
   <div class="hash">#BarathWedsReshma</div>
-  <a class="share" id="shareBtn" href="#" data-en="Share on WhatsApp" data-ta="வாட்ஸ்அப்பில் பகிர்">Share on WhatsApp</a>
+  <div class="foot-actions">
+    <a class="share" id="shareBtn" href="#" data-en="Share on WhatsApp" data-ta="வாட்ஸ்அப்பில் பகிர்">Share on WhatsApp</a>
+    <a class="ig" href="https://www.instagram.com/lumos__capture/" target="_blank" rel="noopener" aria-label="Instagram — Lumos Capture">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <span data-en="Instagram" data-ta="இன்ஸ்டாகிராம்">Instagram</span>
+    </a>
+  </div>
+  <div class="studio"><span data-en="Photography &amp; film by" data-ta="புகைப்படம் &amp; படப்பிடிப்பு —">Photography &amp; film by</span> <a href="https://www.instagram.com/lumos__capture/" target="_blank" rel="noopener">Lumos Capture</a></div>
   <div class="credit">A prototype for review · placeholders in the page need real details &amp; assets (see assets/README.txt).</div>
 </footer>
 
 <canvas id="petals"></canvas>
+
+<!-- background music: loops; autoplays (muted where the browser blocks sound) and unmutes on first interaction -->
+<audio id="bgm" loop preload="auto" src="assets/song.mp3"></audio>
+<button id="musicToggle" class="music-toggle" type="button" aria-label="Play or pause music" aria-pressed="false" title="Music on / off">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+<span id="musicHint" class="music-hint" aria-hidden="true" data-en="♪ Tap anywhere for music" data-ta="♪ இசைக்கு எங்காவது தட்டவும்">♪ Tap anywhere for music</span>
 
 <!-- libs -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -579,6 +671,75 @@ window.addEventListener('load',function(){
 
   setTimeout(function(){ScrollTrigger.refresh();},400);
 });
+
+/* ---------- Background music: loop, audible on the visitor's first interaction ----------
+   Per browser autoplay policy (Chrome/Edge, Safari+iOS, Firefox): audible audio CANNOT
+   start on a first visit without a genuine user gesture — there is no workaround (muted
+   <audio> doesn't even autoplay on iOS, and un-muting without a gesture pauses playback).
+   So: try optimistically on load (only succeeds with prior engagement / MEI / installed
+   PWA), otherwise start on the FIRST real gesture, with the visible button as fallback.
+   Gesture set follows the HTML spec's "activation triggering input events". */
+(function(){
+  var audio=document.getElementById('bgm'), btn=document.getElementById('musicToggle'), hint=document.getElementById('musicHint');
+  if(!audio||!btn) return;
+  var TARGET=0.6, fade=null;
+  audio.loop=true;
+  function ramp(to,done){
+    clearInterval(fade);
+    var up=to>=audio.volume;
+    fade=setInterval(function(){
+      var v=audio.volume+(up?0.05:-0.07);
+      if((up&&v>=to)||(!up&&v<=to)){ v=to; clearInterval(fade); if(done)done(); }
+      audio.volume=Math.max(0,Math.min(1,v));
+    },55);
+  }
+  function audible(){ return !audio.paused && !audio.muted; }
+  function reflect(){ var a=audible(); btn.classList.toggle('playing',a); btn.setAttribute('aria-pressed',a?'true':'false'); }
+  function showHint(){ if(hint) hint.classList.add('show'); }
+  function hideHint(){ if(hint) hint.classList.remove('show'); }
+  /* play WITH sound — called inside a gesture, on button resume, or when autoplay is allowed */
+  function playLoud(){ audio.muted=false; if(audio.volume<0.001) audio.volume=0; var p=audio.play(); if(p&&p.then){ p.then(function(){ ramp(TARGET); reflect(); hideHint(); }).catch(function(){ reflect(); showHint(); }); } else { ramp(TARGET); reflect(); hideHint(); } }
+  function pauseSoft(){ ramp(0,function(){ audio.pause(); reflect(); }); }
+  function save(v){ try{ localStorage.setItem('bgm',v); }catch(e){} }
+  btn.addEventListener('click',function(){ if(audible()){ pauseSoft(); save('off'); } else { playLoud(); save('on'); } });
+
+  var pref=null; try{ pref=localStorage.getItem('bgm'); }catch(e){}
+  if(pref==='off'){ reflect(); return; }            /* visitor opted out before — button only */
+
+  /* let the intro overlay's "tap to open" start audible music inside that gesture */
+  window.__bgmStart=function(){ if(!audible()) playLoud(); };
+
+  /* first-gesture catcher: the only reliable path to audible sound on a fresh visit.
+     pointerdown/touchend/keydown/mousedown/pointerup are real spec activators; click is a
+     catch-all that runs inside the preceding activator's window. (wheel/scroll grant nothing.) */
+  var evs=['pointerdown','touchend','keydown','mousedown','pointerup','click'];
+  function go(){ evs.forEach(function(ev){ document.removeEventListener(ev,go,true); }); hideHint(); if(!audible()) playLoud(); }
+  evs.forEach(function(ev){ document.addEventListener(ev,go,{capture:true,passive:true}); });
+
+  /* optimistic attempt right away — succeeds only when the browser already trusts this site */
+  audio.volume=0; audio.muted=false;
+  var p=audio.play();
+  if(p&&p.then){ p.then(function(){ ramp(TARGET); reflect(); hideHint(); }).catch(function(){ showHint(); }); }
+  else { ramp(TARGET); reflect(); }
+})();
+
+/* ---------- Intro overlay: tap to open (the tap also unlocks audible music) ---------- */
+(function(){
+  var intro=document.getElementById('intro');
+  if(!intro) return;
+  document.body.classList.add('intro-open');
+  var done=false;
+  function open(){
+    if(done) return; done=true;
+    if(window.__bgmStart){ try{ window.__bgmStart(); }catch(e){} }   /* start sound inside this gesture */
+    intro.classList.add('hide');
+    document.body.classList.remove('intro-open');
+    setTimeout(function(){ if(intro&&intro.parentNode) intro.parentNode.removeChild(intro); },850);
+  }
+  intro.addEventListener('click',open);
+  intro.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){ e.preventDefault(); open(); } });
+  try{ intro.focus({preventScroll:true}); }catch(e){}
+})();
 </script>
 </body>
 </html>
